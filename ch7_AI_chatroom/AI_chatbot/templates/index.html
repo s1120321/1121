@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE風格聊天室<(本地ollama版)</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <!-- 語法高亮 CSS (淺色主題) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/github.min.css">
+   <!-- css檔案 -->
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <!-- 這個頭像路徑可以換成實際可用的圖片 -->
+        <img src="https://fastly.picsum.photos/id/56/2880/1920.jpg?hmac=BIplhYgNZ9bsjPXYhD0xx6M1yPgmg4HtthKkCeJp6Fk">
+        <div>
+          <h5 class="mb-0">WebSocket聊天室</h5>
+          <small id="user-count">
+            <span class="online-badge"></span>線上人數: <span id="online-count">0</span>
+          </small>
+        </div>
+      </div>
+      <div class="d-flex align-items-center">
+        <!-- 原本就有的刷新按鈕 -->
+        <button class="btn btn-sm text-white me-2" id="refresh-btn" title="重新整理">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+        <button class="btn btn-sm text-white me-2" id="change-name-btn" title="修改名稱">
+          <i class="bi bi-pencil-square"></i>
+      </button>
+        <!-- 新增清除歷史的按鈕 -->
+        <button class="btn btn-sm text-white" id="clear-btn" title="清空聊天">
+          <i class="bi bi-trash3-fill"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="connection-status" class="connection-status">連線中...</div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div id="drop-hint" class="drop-hint">
+        拖曳圖片到這裡上傳
+      </div>
+      <!-- 訊息會在這裡動態產生 -->
+      <div class="loading">載入歷史訊息中...</div>
+    </div>
+    
+    <div class="chat-input">
+      <button class="emoji-btn"><i class="bi bi-emoji-smile"></i></button>
+    
+      <!-- 圖片上傳按鈕 -->
+      <button class="image-btn" id="image-button" title="上傳圖片">
+        <i class="bi bi-image"></i>
+      </button>
+    
+      <!-- 隱藏的檔案 input，實際由 image-button 觸發 -->
+      <input type="file" id="image-input" accept="image/*" style="display:none">
+    
+      <textarea type="text" id="message-input" placeholder="輸入訊息..." autocomplete="off"></textarea>
+      <button id="send-button"><i class="bi bi-send-fill"></i></button>
+    </div>
+    
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <!-- Bootstrap JS (含 popper.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Socket.IO -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.4.1/socket.io.min.js"></script>
+   <!-- markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+     <!-- javascript檔案 -->
+     <script src="{{ url_for('static', filename='script.js') }}"></script>  
+
+</body>
+</html>
